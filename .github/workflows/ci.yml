@@ -1,4 +1,4 @@
-name: Eventos para iniciar o Workfflow                    # nome mostrado no separador Actions
+name: Name                    # nome mostrado no separador Actions
 
 on:
   push:
@@ -22,18 +22,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
-      versao: ${{ steps.ver.outputs.versao }}
+      nome: ${{ steps.name.outputs.newname }}
 
     steps:
-      - id: ver
+      - id: name
         run: |
-          echo "versao=1.4.${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          echo "newname='Jose Ribeiro'" >> "$GITHUB_OUTPUT"
         
   test:
     needs: build               # espera pelo build
     runs-on: ubuntu-latest
     steps:
-      - run: echo "A testar ${{ needs.build.outputs.versao }}"
+      - run: echo "A testar ${{ needs.build.outputs.nome }}"
 
   deploy:
     needs: [build, test]       # espera pelos dois
